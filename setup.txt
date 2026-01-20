@@ -1,0 +1,37 @@
+#install
+sudo apt update
+sudo apt install cups cups-client printer-driver-gutenprint -y
+
+#setup-CUPS
+sudo nano /etc/cups/cupsd.conf
+
+#edit-dan-ubah-port
+Listen 0.0.0.0:631
+<Location />
+  Allow all
+</Location>
+
+<Location /admin>
+  Allow all
+</Location>
+
+#restart
+sudo systemctl restart cups
+sudo systemctl enable cups
+sudo systemctl status cups
+
+#buka-port-di-firewall
+sudo v-add-firewall-rule ACCEPT 0.0.0.0/0 631 TCP
+sudo v-restart-firewall
+
+#cek-port-usb
+lsusb
+
+#test-koneksi
+http://192.168.20.2:631
+
+#tambah-printer+login-akun-ubuntu+password
+https://192.168.20.2:631/
+
+#koneksi-ke-printer
+https://192.168.20.2:631/printers/Canon_MP280_OFFICE_1
